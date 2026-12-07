@@ -75,3 +75,53 @@ if (orderPageForm) {
     orderPageForm.reset()
   })
 }
+// ==========================================
+// Практическая работа №15: Основы JavaScript
+// ==========================================
+
+// 1. Функция форматирования цены
+function formatPrice(price) {
+  return `${price} руб.`
+}
+
+// 2. Функция расчёта скидки (арифметические операторы)
+function calculateFinalPrice(price, discountPercent) {
+  const discountValue = (price * discountPercent) / 100
+  return price - discountValue
+}
+
+// 3. Функция определения статуса (условный оператор if)
+function getProductStatus(isAvailable) {
+  if (isAvailable) {
+    return 'В наличии'
+  } else {
+    return 'Нет в наличии'
+  }
+}
+
+// 4. Функция формирования краткого описания
+function getShortDescription(prod) {
+  const finalPrice = calculateFinalPrice(prod.price, prod.discountPercent)
+  const status = getProductStatus(prod.isAvailable)
+  return `${prod.title} — ${formatPrice(finalPrice)} (Скидка ${prod.discountPercent}%). Статус: ${status}.`
+}
+
+// 5. Проверка с помощью логических и сравнительных операторов
+const canBuy = product.price > 0 && product.isAvailable
+
+// Вывод результатов в консоль браузера
+console.log('--- ПРОВЕРКА ДАННЫХ ТОВАРА ---')
+console.log('Название:', product.title)
+console.log('Исходная цена:', formatPrice(product.price))
+console.log(
+  'Цена со скидкой:',
+  formatPrice(calculateFinalPrice(product.price, product.discountPercent)),
+)
+console.log('Можно ли купить (цена > 0 И в наличии)?:', canBuy)
+console.log('Краткое описание:', getShortDescription(product))
+
+// 6. Безопасный вывод сообщения на страницу через textContent
+const messageElement = document.querySelector('.js-message')
+if (messageElement) {
+  messageElement.textContent = `Специальное предложение: ${getShortDescription(product)}`
+}
