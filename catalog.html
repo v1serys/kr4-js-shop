@@ -10,6 +10,8 @@
     <title>Каталог товаров — TechPulse</title>
     <link rel="stylesheet" href="css/style.css" />
     <link rel="stylesheet" href="css/responsive.css" />
+    <script src="js/data.js" defer></script>
+    <script src="js/catalog.js" defer></script>
     <script src="js/main.js" defer></script>
   </head>
   <body>
@@ -108,179 +110,51 @@
         <section class="catalog-products">
           <h2 class="catalog-products__title">Список товаров</h2>
           <div class="products-grid">
-            <article class="product-card product-card--featured">
-              <span class="product-card__badge">Хит</span>
-              <img
-                class="product-card__image"
-                src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80"
-                srcset="
-                  https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=400&q=80   400w,
-                  https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=600&q=80   600w,
-                  https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=900&q=80   900w,
-                  https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=1200&q=80 1200w
-                "
-                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                alt="Наушники Pulse Audio Pro"
-                width="600"
-                height="400"
-                loading="lazy"
-              />
-              <h3 class="product-card__title">Наушники Pulse Audio Pro</h3>
-              <p class="product-card__description">
-                Беспроводные наушники с активным шумоподавлением и мягкими
-                амбушюрами.
-              </p>
-              <p class="product-card__price">Цена: 12 990 руб.</p>
-              <a
-                class="button button--secondary product-card__button"
-                href="product.html"
-                >Подробнее</a
-              >
-            </article>
+            <section class="catalog-products">
+              <h2 class="catalog-products__title">Список товаров</h2>
 
-            <article class="product-card">
-              <img
-                class="product-card__image"
-                src="https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&w=600&q=80"
-                srcset="
-                  https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&w=400&q=80   400w,
-                  https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&w=600&q=80   600w,
-                  https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&w=900&q=80   900w,
-                  https://images.unsplash.com/photo-1511467687858-23d96c32e4ae?auto=format&fit=crop&w=1200&q=80 1200w
-                "
-                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                alt="Клавиатура KeyChronos K8"
-                width="600"
-                height="400"
-                loading="lazy"
-              />
-              <h3 class="product-card__title">Клавиатура KeyChronos K8</h3>
-              <p class="product-card__description">
-                Компактная механика с тактильными переключателями Gateron Brown.
-              </p>
-              <p class="product-card__price">Цена: 8 490 руб.</p>
-              <a
-                class="button button--secondary product-card__button"
-                href="index.html#popular"
-                >Подробнее</a
-              >
-            </article>
+              <!-- Панель управления каталогом -->
+              <div class="catalog-controls">
+                <input
+                  type="search"
+                  id="catalog-search"
+                  class="filters-form__input"
+                  placeholder="Поиск по названию..."
+                  aria-label="Поиск товаров"
+                />
 
-            <article class="product-card product-card--discount">
-              <span class="product-card__badge">-20%</span>
-              <img
-                class="product-card__image"
-                src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80"
-                srcset="
-                  https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=400&q=80   400w,
-                  https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80   600w,
-                  https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=900&q=80   900w,
-                  https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=1200&q=80 1200w
-                "
-                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                alt="Смарт-часы ChronoFit X"
-                width="600"
-                height="400"
-                loading="lazy"
-              />
-              <h3 class="product-card__title">Смарт-часы ChronoFit X</h3>
-              <p class="product-card__description">
-                Умные часы с GPS-трекером, пульсометром и более 100 режимами
-                тренировок.
-              </p>
-              <p class="product-card__price">Цена: 9 990 руб.</p>
-              <a
-                class="button button--secondary product-card__button"
-                href="index.html#popular"
-                >Подробнее</a
-              >
-            </article>
+                <select
+                  id="catalog-category"
+                  class="filters-form__input"
+                  aria-label="Категория"
+                >
+                  <option value="all">Все категории</option>
+                  <option value="audio">Аудио</option>
+                  <option value="accessories">Аксессуары</option>
+                  <option value="wearables">Носимые устройства</option>
+                </select>
 
-            <article class="product-card">
-              <img
-                class="product-card__image"
-                src="https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=600&q=80"
-                srcset="
-                  https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=400&q=80   400w,
-                  https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=600&q=80   600w,
-                  https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=900&q=80   900w,
-                  https://images.unsplash.com/photo-1527814050087-3793815479db?auto=format&fit=crop&w=1200&q=80 1200w
-                "
-                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                alt="Беспроводная мышь GlideMaster Pro"
-                width="600"
-                height="400"
-                loading="lazy"
-              />
-              <h3 class="product-card__title">Мышь GlideMaster Pro</h3>
-              <p class="product-card__description">
-                Эргономичная беспроводная мышь с оптическим сенсором 26 000 DPI.
-              </p>
-              <p class="product-card__price">Цена: 5 490 руб.</p>
-              <a
-                class="button button--secondary product-card__button"
-                href="index.html#popular"
-                >Подробнее</a
-              >
-            </article>
+                <select
+                  id="catalog-sort"
+                  class="filters-form__input"
+                  aria-label="Сортировка"
+                >
+                  <option value="default">По умолчанию</option>
+                  <option value="asc">Сначала дешевле</option>
+                  <option value="desc">Сначала дороже</option>
+                </select>
+              </div>
 
-            <article class="product-card">
-              <img
-                class="product-card__image"
-                src="https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80"
-                srcset="
-                  https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=400&q=80   400w,
-                  https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=600&q=80   600w,
-                  https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=900&q=80   900w,
-                  https://images.unsplash.com/photo-1608043152269-423dbba4e7e1?auto=format&fit=crop&w=1200&q=80 1200w
-                "
-                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                alt="Портативная колонка BassBoom Mini"
-                width="600"
-                height="400"
-                loading="lazy"
-              />
-              <h3 class="product-card__title">Колонка BassBoom Mini</h3>
-              <p class="product-card__description">
-                Мощный звук 360°, защита от влаги IPX7 и работа до 18 часов без
-                подзарядки.
-              </p>
-              <p class="product-card__price">Цена: 6 200 руб.</p>
-              <a
-                class="button button--secondary product-card__button"
-                href="index.html#popular"
-                >Подробнее</a
-              >
-            </article>
+              <p
+                id="catalog-status"
+                class="js-message"
+                aria-live="polite"
+                style="margin-bottom: 15px; font-weight: bold"
+              ></p>
 
-            <article class="product-card">
-              <img
-                class="product-card__image"
-                src="https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80"
-                srcset="
-                  https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=400&q=80   400w,
-                  https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=600&q=80   600w,
-                  https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=900&q=80   900w,
-                  https://images.unsplash.com/photo-1590602847861-f357a9332bbc?auto=format&fit=crop&w=1200&q=80 1200w
-                "
-                sizes="(max-width: 767px) 100vw, (max-width: 1023px) 50vw, 33vw"
-                alt="Студийный микрофон VoiceCast USB"
-                width="600"
-                height="400"
-                loading="lazy"
-              />
-              <h3 class="product-card__title">Микрофон VoiceCast USB</h3>
-              <p class="product-card__description">
-                Конденсаторный USB-микрофон для подкастов, стримов и чистой
-                записи голоса.
-              </p>
-              <p class="product-card__price">Цена: 7 900 руб.</p>
-              <a
-                class="button button--secondary product-card__button"
-                href="index.html#popular"
-                >Подробнее</a
-              >
-            </article>
+              <!-- Сюда JS будет вставлять карточки -->
+              <div class="products-grid" id="products-container"></div>
+            </section>
           </div>
         </section>
       </section>

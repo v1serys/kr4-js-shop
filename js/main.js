@@ -59,19 +59,6 @@ if (orderForm) {
   })
 }
 
-const orderPageForm = document.getElementById('order-page-form')
-if (orderPageForm) {
-  orderPageForm.addEventListener('submit', (event) => {
-    event.preventDefault()
-    if (!orderPageForm.checkValidity()) {
-      orderPageForm.reportValidity()
-      return
-    }
-    alert('Заказ в TechPulse успешно оформлен!')
-    orderPageForm.reset()
-  })
-}
-
 // ==========================================
 // 2. ПРАКТИКА 16: МАССИВЫ И ФУНКЦИИ
 // ==========================================

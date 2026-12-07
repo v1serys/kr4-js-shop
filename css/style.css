@@ -595,3 +595,14 @@ main {
   display: flex;
   flex-wrap: wrap;
   justify
+  /* Панель управления каталогом */
+.catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-sm);
+  margin-bottom: var(--space-md);
+}
+.catalog-controls input,
+.catalog-controls select {
+  flex: 1 1 200px;
+}
