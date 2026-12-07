@@ -14,7 +14,7 @@ const catalogState = {
   sort: 'default',
 }
 
-// 3. Функция создания HTML-карточки товара (БЕЗ innerHTML)
+// 3. Функция создания HTML-карточки товара
 function createProductCard(product) {
   const card = document.createElement('article')
   card.classList.add('product-card')
@@ -35,7 +35,7 @@ function createProductCard(product) {
 
   const img = document.createElement('img')
   img.classList.add('product-card__image')
-  img.src = product.image // Берем картинку из объекта товара
+  img.src = product.image
   img.alt = product.title
   img.loading = 'lazy'
   card.append(img)
@@ -59,8 +59,8 @@ function createProductCard(product) {
   button.classList.add('button', 'button--primary', 'product-card__button')
   button.type = 'button'
   button.textContent = 'Заказать'
-  button.dataset.action = 'order' // Атрибут data-*
-  button.dataset.productId = product.id // Атрибут data-*
+  button.dataset.action = 'order'
+  button.dataset.productId = product.id
 
   if (!product.isAvailable) {
     button.disabled = true
@@ -73,9 +73,8 @@ function createProductCard(product) {
 
 // 4. Функция рендера (отрисовки) каталога
 function renderCatalog() {
-  productsContainer.textContent = '' // Очищаем контейнер
+  productsContainer.textContent = ''
 
-  // Фильтрация и сортировка
   let filteredProducts = [...products]
 
   if (catalogState.query !== '') {
@@ -96,7 +95,6 @@ function renderCatalog() {
     filteredProducts.sort((a, b) => b.price - a.price)
   }
 
-  // Вывод на страницу
   if (filteredProducts.length === 0) {
     statusMessage.textContent =
       'Товары не найдены. Попробуйте изменить параметры поиска.'
@@ -113,32 +111,39 @@ function renderCatalog() {
   })
 }
 
-// 5. Обработчики событий
+// 5. Вспомогательная функция для сохранения состояния в localStorage
+function saveStateToLocalStorage() {
+  localStorage.setItem('catalogState', JSON.stringify(catalogState))
+}
+
+// 6. Обработчики событий
 searchInput.addEventListener('input', (e) => {
   catalogState.query = e.target.value
+  saveStateToLocalStorage() // Сохраняем
   renderCatalog()
 })
 
 categorySelect.addEventListener('change', (e) => {
   catalogState.category = e.target.value
+  saveStateToLocalStorage() // Сохраняем
   renderCatalog()
 })
 
 sortSelect.addEventListener('change', (e) => {
   catalogState.sort = e.target.value
+  saveStateToLocalStorage() // Сохраняем
   renderCatalog()
 })
 
-// 6. Делегирование событий для кнопок "Заказать"
+// 7. Делегирование событий для кнопок "Заказать"
 productsContainer.addEventListener('click', (event) => {
   const button = event.target.closest('[data-action="order"]')
-  if (!button) return // Если кликнули не по кнопке
+  if (!button) return
 
   const productId = Number(button.dataset.productId)
   const product = products.find((p) => p.id === productId)
 
   if (product) {
-    // Связываем с модалкой из main.js
     const selectedProductInput = document.getElementById('selected-product')
     const orderDialog = document.getElementById('order-dialog')
     if (selectedProductInput && orderDialog) {
@@ -148,5 +153,21 @@ productsContainer.addEventListener('click', (event) => {
   }
 })
 
-// Первый запуск каталога при загрузке страницы
+// =========================================================================
+// 8. ВОССТАНОВЛЕНИЕ СОСТОЯНИЯ ИЗ LOCALSTORAGE ПРИ ЗАГРУЗКЕ СТРАНИЦЫ
+// =========================================================================
+const savedState = localStorage.getItem('catalogState')
+if (savedState) {
+  const parsedState = JSON.parse(savedState)
+
+  // Обновляем наш объект состояния
+  Object.assign(catalogState, parsedState)
+
+  // Важно: обновляем сами поля ввода (HTML), чтобы пользователь видел свои прошлые настройки
+  searchInput.value = catalogState.query
+  categorySelect.value = catalogState.category
+  sortSelect.value = catalogState.sort
+}
+
+// 9. Первый запуск каталога при загрузке страницы
 renderCatalog()
