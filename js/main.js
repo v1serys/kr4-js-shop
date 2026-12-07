@@ -1,10 +1,11 @@
-// Элементы модального окна
+// ==========================================
+// 1. ЛОГИКА МОДАЛЬНОГО ОКНА И ФОРМЫ
+// ==========================================
 const orderDialog = document.getElementById('order-dialog')
 const orderButtons = document.querySelectorAll('.product-card__button')
 const closeDialogButton = document.getElementById('close-order-dialog')
 const selectedProductInput = document.getElementById('selected-product')
 
-// Открытие модального окна при клике на «Заказать»
 if (orderDialog) {
   orderButtons.forEach((button) => {
     if (button.tagName === 'BUTTON') {
@@ -19,22 +20,18 @@ if (orderDialog) {
   })
 }
 
-// Закрытие модального окна
 if (closeDialogButton && orderDialog) {
   closeDialogButton.addEventListener('click', () => {
     orderDialog.close()
   })
 }
 
-// Элементы формы и сообщения
 const orderForm = document.getElementById('order-form')
 const successMessage = document.getElementById('success-message')
 
-// Обработка отправки формы
 if (orderForm) {
   orderForm.addEventListener('submit', (event) => {
     event.preventDefault()
-
     const formElements = Array.from(orderForm.elements)
     formElements.forEach((element) => {
       if (element.willValidate) {
@@ -62,7 +59,6 @@ if (orderForm) {
   })
 }
 
-// Обработка формы на отдельной странице заказа
 const orderPageForm = document.getElementById('order-page-form')
 if (orderPageForm) {
   orderPageForm.addEventListener('submit', (event) => {
@@ -75,53 +71,85 @@ if (orderPageForm) {
     orderPageForm.reset()
   })
 }
+
 // ==========================================
-// Практическая работа №15: Основы JavaScript
+// 2. ПРАКТИКА 16: МАССИВЫ И ФУНКЦИИ
 // ==========================================
 
-// 1. Функция форматирования цены
-function formatPrice(price) {
-  return `${price} руб.`
+// Поиск по названию
+function searchProducts(items, query) {
+  const normalizedQuery = query.trim().toLowerCase()
+  if (normalizedQuery === '') return items
+  return items.filter((item) =>
+    item.title.toLowerCase().includes(normalizedQuery),
+  )
 }
 
-// 2. Функция расчёта скидки (арифметические операторы)
-function calculateFinalPrice(price, discountPercent) {
-  const discountValue = (price * discountPercent) / 100
-  return price - discountValue
+// Фильтрация по категории
+function filterProductsByCategory(items, category) {
+  if (category === 'all') return items
+  return items.filter((item) => item.category === category)
 }
 
-// 3. Функция определения статуса (условный оператор if)
-function getProductStatus(isAvailable) {
-  if (isAvailable) {
-    return 'В наличии'
-  } else {
-    return 'Нет в наличии'
+// Фильтрация по наличию
+function filterAvailableProducts(items) {
+  return items.filter((item) => item.isAvailable)
+}
+
+// Сортировка по цене
+function sortProductsByPrice(items, direction = 'asc') {
+  const itemsCopy = [...items]
+  if (direction === 'desc') {
+    return itemsCopy.sort((a, b) => b.price - a.price)
   }
+  return itemsCopy.sort((a, b) => a.price - b.price)
 }
 
-// 4. Функция формирования краткого описания
-function getShortDescription(prod) {
-  const finalPrice = calculateFinalPrice(prod.price, prod.discountPercent)
-  const status = getProductStatus(prod.isAvailable)
-  return `${prod.title} — ${formatPrice(finalPrice)} (Скидка ${prod.discountPercent}%). Статус: ${status}.`
+// Подсчет товаров в наличии
+function countAvailableProducts(items) {
+  return filterAvailableProducts(items).length
 }
 
-// 5. Проверка с помощью логических и сравнительных операторов
-const canBuy = product.price > 0 && product.isAvailable
+// Расчет общей стоимости
+function calculateTotalPrice(items) {
+  return items.reduce((sum, item) => sum + item.price, 0)
+}
 
-// Вывод результатов в консоль браузера
-console.log('--- ПРОВЕРКА ДАННЫХ ТОВАРА ---')
-console.log('Название:', product.title)
-console.log('Исходная цена:', formatPrice(product.price))
+// Расчет средней цены
+function calculateAveragePrice(items) {
+  if (items.length === 0) return 0
+  return calculateTotalPrice(items) / items.length
+}
+
+// Проверка в консоли (нужно для сдачи работы)
+console.log('--- ПРОВЕРКА МЕТОДОВ МАССИВОВ ---')
 console.log(
-  'Цена со скидкой:',
-  formatPrice(calculateFinalPrice(product.price, product.discountPercent)),
+  'Все товары:',
+  products.map((p) => p.title),
 )
-console.log('Можно ли купить (цена > 0 И в наличии)?:', canBuy)
-console.log('Краткое описание:', getShortDescription(product))
+console.log('Поиск "науш":', searchProducts(products, 'науш'))
+console.log(
+  'Фильтр "audio":',
+  filterProductsByCategory(products, 'audio').map((p) => p.title),
+)
+console.log('В наличии (кол-во):', countAvailableProducts(products))
+console.log(
+  'Сортировка по возрастанию:',
+  sortProductsByPrice(products, 'asc').map((p) => `${p.title} - ${p.price}`),
+)
+console.log('Общая стоимость:', calculateTotalPrice(products), 'руб.')
+console.log('Средняя цена:', calculateAveragePrice(products).toFixed(2), 'руб.')
 
-// 6. Безопасный вывод сообщения на страницу через textContent
-const messageElement = document.querySelector('.js-message')
-if (messageElement) {
-  messageElement.textContent = `Специальное предложение: ${getShortDescription(product)}`
+// ==========================================
+// 3. ВЫВОД СТАТИСТИКИ НА СТРАНИЦУ
+// ==========================================
+const statsTotalElement = document.getElementById('js-stats-total')
+const statsAverageElement = document.getElementById('js-stats-average')
+
+if (statsTotalElement && statsAverageElement) {
+  const total = calculateTotalPrice(products)
+  const average = calculateAveragePrice(products).toFixed(2)
+
+  statsTotalElement.textContent = `Общая стоимость каталога: ${total} руб.`
+  statsAverageElement.textContent = `Средняя цена товара: ${average} руб.`
 }
