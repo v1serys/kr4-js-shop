@@ -108,53 +108,55 @@
         </aside>
 
         <section class="catalog-products">
-          <h2 class="catalog-products__title">Список товаров</h2>
-          <div class="products-grid">
-            <section class="catalog-products">
-              <h2 class="catalog-products__title">Список товаров</h2>
+          <!-- 1. Заголовок с новым бейджем-счетчиком -->
+          <h2 class="catalog-products__title">
+            Список товаров
+            <span id="catalog-count-badge" class="catalog-badge">0</span>
+          </h2>
 
-              <!-- Панель управления каталогом -->
-              <div class="catalog-controls">
-                <input
-                  type="search"
-                  id="catalog-search"
-                  class="filters-form__input"
-                  placeholder="Поиск по названию..."
-                  aria-label="Поиск товаров"
-                />
+          <!-- 2. Панель управления (поиск, фильтры, сортировка) -->
+          <div class="catalog-controls">
+            <input
+              type="search"
+              id="catalog-search"
+              class="filters-form__input"
+              placeholder="Поиск по названию..."
+              aria-label="Поиск товаров"
+            />
 
-                <select
-                  id="catalog-category"
-                  class="filters-form__input"
-                  aria-label="Категория"
-                >
-                  <option value="all">Все категории</option>
-                  <option value="audio">Аудио</option>
-                  <option value="accessories">Аксессуары</option>
-                  <option value="wearables">Носимые устройства</option>
-                </select>
+            <select
+              id="catalog-category"
+              class="filters-form__input"
+              aria-label="Категория"
+            >
+              <option value="all">Все категории</option>
+              <option value="audio">Аудио</option>
+              <option value="accessories">Аксессуары</option>
+              <option value="wearables">Носимые устройства</option>
+            </select>
 
-                <select
-                  id="catalog-sort"
-                  class="filters-form__input"
-                  aria-label="Сортировка"
-                >
-                  <option value="default">По умолчанию</option>
-                  <option value="asc">Сначала дешевле</option>
-                  <option value="desc">Сначала дороже</option>
-                </select>
-              </div>
+            <select
+              id="catalog-sort"
+              class="filters-form__input"
+              aria-label="Сортировка"
+            >
+              <option value="default">По умолчанию</option>
+              <option value="asc">Сначала дешевле</option>
+              <option value="desc">Сначала дороже</option>
+            </select>
+          </div>
 
-              <p
-                id="catalog-status"
-                class="js-message"
-                aria-live="polite"
-                style="margin-bottom: 15px; font-weight: bold"
-              ></p>
+          <!-- 3. Сообщение о количестве найденных товаров -->
+          <p
+            id="catalog-status"
+            class="js-message"
+            aria-live="polite"
+            style="margin-bottom: 15px; font-weight: bold"
+          ></p>
 
-              <!-- Сюда JS будет вставлять карточки -->
-              <div class="products-grid" id="products-container"></div>
-            </section>
+          <!-- 4. Пустой контейнер, в который JS будет вставлять карточки -->
+          <div class="products-grid" id="products-container">
+            <!-- Внутри этого дива НЕ ДОЛЖНО быть других тегов, только пустота -->
           </div>
         </section>
       </section>

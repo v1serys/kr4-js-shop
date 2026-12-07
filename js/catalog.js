@@ -6,7 +6,7 @@ const searchInput = document.getElementById('catalog-search')
 const categorySelect = document.getElementById('catalog-category')
 const sortSelect = document.getElementById('catalog-sort')
 const statusMessage = document.getElementById('catalog-status')
-
+const catalogCountBadge = document.getElementById('catalog-count-badge')
 // 2. Состояние интерфейса
 const catalogState = {
   query: '',
@@ -95,6 +95,11 @@ function renderCatalog() {
     filteredProducts.sort((a, b) => b.price - a.price)
   }
 
+  // Обновляем бейдж с количеством
+  if (catalogCountBadge) {
+    catalogCountBadge.textContent = filteredProducts.length
+  }
+
   if (filteredProducts.length === 0) {
     statusMessage.textContent =
       'Товары не найдены. Попробуйте изменить параметры поиска.'
@@ -102,7 +107,7 @@ function renderCatalog() {
     return
   }
 
-  statusMessage.textContent = `Найдено товаров: ${filteredProducts.length}`
+  statusMessage.textContent = `Показано товаров: ${filteredProducts.length}`
   statusMessage.style.color = 'green'
 
   filteredProducts.forEach((product) => {
